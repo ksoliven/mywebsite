@@ -286,10 +286,27 @@
 		}
 	};
 
+	var readingProgress = function() {
+		var bar = document.querySelector('.reading-progress');
+		if (!bar) return;
+
+		var update = function() {
+			var range = document.documentElement.scrollHeight - window.innerHeight;
+			var fraction = range > 0 ? window.scrollY / range : 0;
+			bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, fraction)) + ')';
+		};
+
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+		if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
+		update();
+	};
+
 	// Document on load.
 	$(function(){
 		$('#copyright-year').text(new Date().getFullYear());
 		fullHeight();
+		readingProgress();
 		counter();
 		counterWayPoint();
 		burgerMenu();

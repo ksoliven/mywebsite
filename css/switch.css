@@ -27,10 +27,10 @@
   --theme-text: rgba(237, 224, 233, 0.86);
   --theme-heading: #fff5fb;
   --theme-muted: rgba(223, 193, 209, 0.74);
-  --theme-line: rgba(238, 179, 208, 0.16);
-  --theme-accent: #ff8fbc;
+  --theme-line: rgba(232, 151, 184, 0.18);
+  --theme-accent: #e897b8;
   --theme-accent-strong: #ffd3e6;
-  --theme-glow: rgba(153, 124, 255, 0.18);
+  --theme-glow: rgba(232, 151, 184, 0.18);
   --theme-overlay: linear-gradient(135deg, rgba(17, 13, 27, 0.56), rgba(58, 33, 74, 0.38));
   --theme-shadow: 0 24px 70px rgba(3, 2, 10, 0.46);
 }
@@ -206,13 +206,11 @@ html[data-theme="night"] #colorlib-aside #colorlib-logo a {
   background-color: var(--theme-accent);
 }
 
-#colorlib-aside #colorlib-main-menu ul li a:hover,
-#colorlib-aside #colorlib-main-menu ul li.active a {
+#colorlib-aside #colorlib-main-menu ul li a:hover {
   color: #1f1f1f;
 }
 
-html[data-theme="night"] #colorlib-aside #colorlib-main-menu ul li a:hover,
-html[data-theme="night"] #colorlib-aside #colorlib-main-menu ul li.active a {
+html[data-theme="night"] #colorlib-aside #colorlib-main-menu ul li a:hover {
   color: #fff5fb;
 }
 
@@ -866,7 +864,7 @@ html[data-theme="night"] .blog-entry,
 html[data-theme="night"] .blog-entry .desc,
 html[data-theme="night"] .colorlib-references .project {
   background: rgba(28, 22, 43, 0.76);
-  border-color: rgba(238, 179, 208, 0.16) !important;
+  border-color: var(--theme-line) !important;
   box-shadow: 0 18px 38px rgba(9, 6, 20, 0.22);
 }
 
@@ -894,7 +892,7 @@ html[data-theme="night"] .panel-heading a.collapsed:after {
 }
 
 html[data-theme="night"] .timeline-centered:before {
-  background: rgba(238, 179, 208, 0.16);
+  background: var(--theme-line);
 }
 
 html[data-theme="night"] .timeline-centered .timeline-entry .timeline-entry-inner .timeline-icon {
@@ -1432,6 +1430,13 @@ html[data-theme="night"] .about-illustration img {
     transform: translateX(-100%);
     visibility: hidden;
     overscroll-behavior: contain;
+    transition-property: transform, visibility;
+  }
+
+  #colorlib-aside,
+  .colorlib-nav-toggle {
+    transition-duration: var(--motion-base) !important;
+    transition-timing-function: var(--motion-emphasis) !important;
   }
 
   body.offcanvas #colorlib-aside {
@@ -1452,25 +1457,39 @@ html[data-theme="night"] .about-illustration img {
 
   .colorlib-nav-toggle {
     visibility: visible;
-    width: 48px;
-    height: 48px;
-    padding: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     left: max(10px, env(safe-area-inset-left));
     top: max(10px, env(safe-area-inset-top));
     border: 1px solid var(--theme-line);
-    border-radius: 12px;
+    border-radius: 50%;
     background: var(--theme-bg-secondary);
-    box-shadow: var(--theme-shadow);
+    box-shadow: 0 3px 12px rgba(50, 22, 48, 0.08);
+    transition-property: transform;
   }
 
-  .colorlib-nav-toggle i {
-    display: block;
-    width: 24px;
-  }
-
+  .colorlib-nav-toggle i,
   .colorlib-nav-toggle i::before,
   .colorlib-nav-toggle i::after {
-    width: 24px;
+    display: block;
+    width: 20px;
+    border-radius: 2px;
+  }
+
+  .colorlib-nav-toggle:not(.active) i::before { top: -6px; }
+  .colorlib-nav-toggle:not(.active) i::after { bottom: -6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #colorlib-aside,
+    .colorlib-nav-toggle,
+    .colorlib-nav-toggle i,
+    .colorlib-nav-toggle i::before,
+    .colorlib-nav-toggle i::after {
+      transition: none !important;
+    }
   }
 
   body.offcanvas .colorlib-nav-toggle {
@@ -1708,7 +1727,7 @@ html[data-theme="night"] .about-illustration img {
   }
 }
 
-/* A single reading path for both the desktop sidebar and mobile drawer. */
+/* Center the navigation in both the desktop sidebar and mobile drawer. */
 #colorlib-aside {
   padding-top: 18px;
   padding-bottom: 16px;
@@ -1736,9 +1755,10 @@ html[data-theme="night"] .about-illustration img {
 }
 
 #colorlib-aside #colorlib-main-menu ul {
-  margin: 0;
-  padding: 0 24px;
-  text-align: left;
+  width: min(168px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
 }
 
 #colorlib-aside #colorlib-main-menu ul li {
@@ -1747,19 +1767,38 @@ html[data-theme="night"] .about-illustration img {
 
 #colorlib-aside #colorlib-main-menu ul li a {
   display: block;
-  padding: 5px 12px;
-  border-radius: 6px;
+  padding: clamp(5px, 0.8vh, 9px) 8px;
   line-height: 18px;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.12em;
+  transition-property: color;
 }
 
 #colorlib-aside #colorlib-main-menu ul li a::after {
   display: none;
 }
 
+#colorlib-main-menu a span {
+  padding-bottom: 3px;
+  background: linear-gradient(var(--theme-accent), var(--theme-accent))
+    center bottom / 0 1px no-repeat;
+}
+
+#colorlib-main-menu a:hover span,
+#colorlib-main-menu a:focus-visible span,
+#colorlib-main-menu li.active a span {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #colorlib-main-menu a span {
+    transition: background-size var(--motion-fast) var(--motion-emphasis);
+  }
+}
+
+html[data-theme="night"] #colorlib-aside #colorlib-main-menu ul li.active a,
 #colorlib-aside #colorlib-main-menu ul li.active a {
-  background: var(--theme-line);
-  box-shadow: inset 2px 0 var(--theme-accent);
+  color: var(--theme-accent-strong);
+  font-weight: 700;
 }
 
 #colorlib-aside #colorlib-main-menu ul li a:focus-visible {
@@ -1870,15 +1909,35 @@ html[data-theme="night"] .about-illustration img {
   font-size: 12px;
 }
 
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: 3px;
+  background: #e897b8;
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
 /* Let content lead while retaining the cherry-blossom accents. */
 #colorlib-main > section[data-section]:not([data-section="home"]) {
-  padding-top: 56px;
-  padding-bottom: 64px;
+  padding-block: clamp(68px, 6vw, 88px);
+}
+
+#colorlib-main .heading-meta {
+  margin-bottom: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.28em;
 }
 
 #colorlib-main .colorlib-heading {
-  margin-bottom: 32px;
-  letter-spacing: 3px;
+  margin: 0 0 clamp(24px, 3vw, 32px);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  text-wrap: balance;
 }
 
 #colorlib-main .colorlib-skills .skill-category {
@@ -1912,13 +1971,7 @@ html[data-theme="night"] .petal {
 
 @media (max-width: 768px) {
   #colorlib-main > section[data-section]:not([data-section="home"]) {
-    padding-top: 40px;
-    padding-bottom: 48px;
-  }
-
-  #colorlib-main .colorlib-heading {
-    margin-bottom: 26px;
-    letter-spacing: 2px;
+    padding-block: 52px;
   }
 }
 
@@ -2012,6 +2065,25 @@ html[data-theme="night"] .petal {
   object-fit: contain;
   background: #fff;
   border-bottom: 1px solid var(--theme-line);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-card {
+    transition: translate var(--motion-base) ease, box-shadow var(--motion-base) ease;
+  }
+
+  .portfolio-card-image {
+    transition: transform var(--motion-slow) ease;
+  }
+
+  .portfolio-card:is(:hover, :focus-within) {
+    translate: 0 -4px;
+    box-shadow: var(--theme-shadow);
+  }
+
+  .portfolio-card:is(:hover, :focus-within) .portfolio-card-image {
+    transform: scale(1.035);
+  }
 }
 
 .portfolio-card-body {
@@ -2151,7 +2223,7 @@ html[data-theme="night"] .petal {
 html.theme-crossfade::view-transition-old(root),
 html.theme-crossfade::view-transition-new(root) {
   animation-duration: 500ms;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.25, 1);
   mix-blend-mode: normal;
 }
 
