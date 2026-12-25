@@ -37,9 +37,15 @@ test('verification must succeed and match hostname and action before AI runs', a
   const previousFetch = globalThis.fetch;
   const env = environment();
   let aiCalls = 0;
-  env.AI.run = async (model) => {
+  env.AI.run = async (model, { messages }) => {
     aiCalls++;
     assert.equal(model, '@cf/google/gemma-4-26b-a4b-it');
+    const facts = messages.find(message => message.role === 'system').content;
+    assert.match(facts, /Tech Lead.*leads a backend engineering team/);
+    assert.match(facts, /20\+ repositories.*Python \(FastAPI\)/);
+    assert.match(facts, /NASA.*AngularJS to Angular\./);
+    assert.match(facts, /Space Force.*presented engineering practices/);
+    assert.match(facts, /learning DBeaver/);
     return { choices: [{ message: { content: 'A portfolio answer.' } }] };
   };
   try {
