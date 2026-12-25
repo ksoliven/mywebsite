@@ -2256,3 +2256,55 @@ html.theme-crossfade *::after {
   max-width: 620px;
   margin: 0;
 }
+
+.career-highlights {
+  margin-bottom: 40px;
+  padding-block: 22px;
+  border-block: 1px solid var(--theme-line);
+}
+
+.career-highlights h3 {
+  margin: 0;
+  color: var(--theme-heading);
+  font: 700 19px/1.4 "Playfair Display", Georgia, serif;
+}
+
+.career-highlights ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 18px 28px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.career-highlights strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--theme-accent-strong);
+}
+
+.timeline-centered .current-role .timeline-entry-inner .timeline-label {
+  border-top: 2px solid var(--theme-accent);
+}
+
+.role-marker {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme-accent-strong);
+}
+
+.timeline-centered .timeline-entry .timeline-entry-inner .timeline-label h2 span {
+  display: block;
+  margin-top: 6px;
+  color: var(--theme-muted);
+  opacity: 1;
+  filter: none;
+  font-size: 14px;
+}
